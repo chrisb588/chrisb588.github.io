@@ -1,11 +1,17 @@
-const App = () => {
+import ContactSection from "./components/contact/contact-section";
+import ProjectsSection from "./components/projects/projects-section";
+import TimelineSection from "./components/timeline/timeline-section";
+import WelcomeSection from "./components/welcome/welcome-section";
+
+function App() {
   return (
-    <div className="min-h-screen bg-white text-gray-900">
-      <main>
-        <h1>Portfolio</h1>
-      </main>
-    </div>
+    <main className="min-h-screen bg-white text-gray-900">
+      <WelcomeSection />
+      <TimelineSection />
+      <ProjectsSection />
+      <ContactSection />
+    </main>
   );
-};
+}
 
 export default App;
