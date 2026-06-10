@@ -1,5 +1,5 @@
 function ProjectsSection() {
-  return <div>Projects</div>;
+  return <div id="projects">Projects</div>;
 }
 
 export default ProjectsSection;
