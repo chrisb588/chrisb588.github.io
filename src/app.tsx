@@ -5,7 +5,7 @@ import WelcomeSection from "@/components/welcome-section";
 
 function App() {
   return (
-    <main className="min-h-screen bg-white text-gray-900">
+    <main className="min-h-screen bg-bg text-fg">
       <WelcomeSection />
       <TimelineSection />
       <ProjectsSection />
