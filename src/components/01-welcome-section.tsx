@@ -63,7 +63,7 @@ function WelcomeSection() {
           </h1>
         </div>
         <div style={itemStyle(200)}>
-          <p className="max-w-lg opacity-70">
+          <p className="max-w-lg text-fg/70">
             A passionate Computer Science student and an aspiring software
             developer. I aim to ship and maintain robust and secure software
             five years from now.
