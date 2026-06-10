@@ -1,7 +1,7 @@
-import ContactSection from "./components/contact/contact-section";
-import ProjectsSection from "./components/projects/projects-section";
-import TimelineSection from "./components/timeline/timeline-section";
-import WelcomeSection from "./components/welcome/welcome-section";
+import ContactSection from "@/components/contact-section";
+import ProjectsSection from "@/components/projects-section";
+import TimelineSection from "@/components/timeline-section";
+import WelcomeSection from "@/components/welcome-section";
 
 function App() {
   return (
