@@ -1,1 +1,78 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: "Lexend Deca";
+  src: url("./assets/fonts/lexend-deca.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pinyon Script";
+  src: url("./assets/fonts/pinyon-script.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-body: "Lexend Deca", system-ui, sans-serif;
+  --font-heading: "Lexend Deca", system-ui, sans-serif;
+  --font-accent: "Pinyon Script", cursive;
+
+  --color-primary: #c33149;
+  --color-secondary: #ce4257;
+  --color-accent: #facb10;
+  --color-bg: #fffffa;
+  --color-fg: #191919;
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-fg);
+  }
+
+  h6 {
+    @apply font-body text-sm text-fg font-extralight;
+  }
+
+  p {
+    @apply font-body text-lg text-fg font-light;
+  }
+
+  button {
+    @apply border-primary px-8 py-2 border-2 font-body text-sm text-primary font-light;
+  }
+}
+
+.text-standout {
+  @apply font-accent text-[14rem] text-primary;
+}
+
+.text-heading {
+  @apply font-heading text-5xl font-medium;
+}
+
+@utility hatch-primary {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-primary) 0px,
+    var(--color-primary) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+@utility hatch-bg {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-bg) 0px,
+    var(--color-bg) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
