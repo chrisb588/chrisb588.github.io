@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import GithubIcon from "@/components/github-icon";
 import LinkedinIcon from "@/components/linkedin-icon";
 import ScrollIndicator from "@/components/scroll-indicator";
+import Footer from "@/components/footer";
 
 type AnimState = "before" | "visible" | "after";
 
@@ -48,7 +49,7 @@ function ContactSection() {
       ref={sectionRef}
       className="w-full min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden relative"
     >
-      <div className="flex flex-col gap-6 max-w-4xl">
+      <div className="flex flex-col gap-4 max-w-4xl">
         <div style={itemStyle(100)}>
           <h1 className="leading-none select-none">
             <span className="block font-heading text-6xl md:text-5xl font-normal tracking-tight text-fg">
@@ -57,7 +58,7 @@ function ContactSection() {
             <span className="block text-standout leading-none">Talk</span>
           </h1>
         </div>
-        <div style={itemStyle(200)}>
+        <div style={itemStyle(200)} className="-mt-12">
           <p className="max-w-lg text-fg/70">
             Feel free to reach out on my email or either of my socials.
           </p>
@@ -65,7 +66,7 @@ function ContactSection() {
         <div style={itemStyle(300)} className="flex flex-col gap-4 mt-2">
           <a
             href="mailto:brilloschristian0@gmail.com"
-            className="font-heading text-xl font-medium text-primary hover:text-fg transition-colors duration-150 w-fit"
+            className="link-primary font-heading text-xl font-medium w-fit"
           >
             brilloschristian0@gmail.com
           </a>
@@ -74,7 +75,7 @@ function ContactSection() {
               href="https://github.com/chrisb588"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:text-fg transition-colors duration-150"
+              className="link-primary"
             >
               <GithubIcon size={24} />
             </a>
@@ -82,7 +83,7 @@ function ContactSection() {
               href="https://www.linkedin.com/in/christian-brillos-178439364/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:text-fg transition-colors duration-150"
+              className="link-primary"
             >
               <LinkedinIcon size={24} />
             </a>
@@ -91,6 +92,9 @@ function ContactSection() {
       </div>
       <div className="absolute top-8 left-1/2 -translate-x-1/2">
         <ScrollIndicator href="#projects" label="Projects" direction="up" />
+      </div>
+      <div className="absolute bottom-0 left-0 w-full">
+        <Footer />
       </div>
     </section>
   );

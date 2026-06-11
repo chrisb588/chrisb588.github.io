@@ -49,6 +49,10 @@
   }
 }
 
+.link-primary {
+  @apply text-primary hover:text-accent transition-colors duration-150;
+}
+
 .text-standout {
   @apply font-accent text-[14rem] text-primary;
 }
