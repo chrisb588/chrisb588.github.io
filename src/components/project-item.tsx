@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 import { useRef, useLayoutEffect, useState } from "react";
 
-type ProjectItemProps = { name: string };
+type ProjectItemProps = { name: string; dimmed?: boolean; hovered?: boolean };
 
 const NOTCH = 24;
 const STROKE = 4;
@@ -38,18 +38,18 @@ function buildOuterPath(w: number, h: number): string {
   return [
     `M ${n} 0`,
     `L ${w - n} 0`,
-    `A ${n} ${n} 0 0 0 ${w} ${n}`, // top-right concave corner
+    `A ${n} ${n} 0 0 0 ${w} ${n}`,
     zigzagRightEdge(w, n, h - n),
-    `A ${n} ${n} 0 0 0 ${w - n} ${h}`, // bottom-right concave corner
+    `A ${n} ${n} 0 0 0 ${w - n} ${h}`,
     `L ${n} ${h}`,
-    `A ${n} ${n} 0 0 0 0 ${h - n}`, // bottom-left concave corner
+    `A ${n} ${n} 0 0 0 0 ${h - n}`,
     zigzagLeftEdge(h - n, n),
-    `A ${n} ${n} 0 0 0 ${n} 0`, // top-left concave corner
+    `A ${n} ${n} 0 0 0 ${n} 0`,
     "Z",
   ].join(" ");
 }
 
-export default function ProjectItem({ name }: ProjectItemProps) {
+export default function ProjectItem({ name, dimmed = false, hovered = false }: ProjectItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [dims, setDims] = useState({ w: 0, h: 0 });
 
@@ -64,6 +64,15 @@ export default function ProjectItem({ name }: ProjectItemProps) {
   }, []);
 
   const { w, h } = dims;
+  const strokeColor = hovered
+    ? dimmed ? "stroke-accent/50" : "stroke-accent"
+    : dimmed ? "stroke-primary/50" : "stroke-primary";
+  const iconColor = hovered
+    ? dimmed ? "fill-accent/50 text-accent/50" : "fill-accent text-accent"
+    : dimmed ? "fill-primary/50 text-primary/50" : "fill-primary text-primary";
+  const labelColor = hovered
+    ? dimmed ? "text-accent/50" : "text-accent"
+    : dimmed ? "text-primary/50" : "text-primary";
 
   return (
     <div
@@ -81,7 +90,7 @@ export default function ProjectItem({ name }: ProjectItemProps) {
           <path
             d={buildOuterPath(w, h)}
             fill="var(--color-bg)"
-            stroke="var(--color-primary)"
+            className={`transition-colors duration-200 ${strokeColor}`}
             strokeWidth={STROKE}
             strokeLinejoin="miter"
           />
@@ -91,20 +100,18 @@ export default function ProjectItem({ name }: ProjectItemProps) {
             width={w - 2 * INNER_MARGIN}
             height={h - 2 * INNER_MARGIN}
             fill="none"
-            stroke="var(--color-primary)"
+            className={`transition-colors duration-200 ${strokeColor}`}
             strokeWidth={STROKE}
           />
         </svg>
       )}
       <div className="relative z-10 flex items-center py-[81px] mx-[60px] min-w-[520px]">
         <div className="px-6 shrink-0">
-          <Star className="w-6 h-6 fill-primary text-primary" />
+          <Star className={`w-6 h-6 transition-colors duration-200 ${iconColor}`} />
         </div>
-        <span className="flex-1 text-center font-accent text-[4.5rem] text-primary leading-none mt-3">
-          {name}
-        </span>
+        <span className={`flex-1 text-center font-accent text-[4.5rem] leading-none mt-3 transition-colors duration-200 ${labelColor}`}>{name}</span>
         <div className="px-6 shrink-0">
-          <Star className="w-6 h-6 fill-primary text-primary" />
+          <Star className={`w-6 h-6 transition-colors duration-200 ${iconColor}`} />
         </div>
       </div>
     </div>
