@@ -1,5 +1,7 @@
 import { useState, useCallback, useEffect, type ComponentType } from "react";
 import useSectionScroll from "@/hooks/use-section-scroll";
+import { ProjectContext } from "@/context/project-context";
+import projects from "@/data/projects";
 
 type SectionModule = { default: ComponentType };
 
@@ -17,6 +19,7 @@ const sectionIds = sections.map((s) => s.id);
 
 function App() {
   const [current, setCurrent] = useState(sectionIds[0]);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const goTo = useCallback((section: string) => setCurrent(section), []);
 
@@ -35,25 +38,35 @@ function App() {
     return () => window.removeEventListener("click", handleAnchorClick);
   }, [goTo]);
 
-  useSectionScroll({ sections: sectionIds, currentSection: current, goTo });
+  useSectionScroll({
+    sections: sectionIds,
+    currentSection: current,
+    goTo,
+    projectsSection: "projects",
+    activeIndex,
+    setActiveIndex,
+    projectCount: projects.length,
+  });
 
   const currentIndex = sectionIds.indexOf(current);
 
   return (
-    <div className="h-screen overflow-hidden w-full bg-bg text-fg">
-      <div
-        style={{
-          transform: `translateY(-${currentIndex * 100}vh)`,
-          transition: "transform 0.7s cubic-bezier(0.77, 0, 0.175, 1)",
-        }}
-      >
-        {sections.map(({ id, Component }) => (
-          <div key={id} id={id} className="h-screen overflow-hidden">
-            <Component />
-          </div>
-        ))}
+    <ProjectContext.Provider value={{ activeIndex, setActiveIndex }}>
+      <div className="h-screen overflow-hidden w-full bg-bg text-fg">
+        <div
+          style={{
+            transform: `translateY(-${currentIndex * 100}vh)`,
+            transition: "transform 0.7s cubic-bezier(0.77, 0, 0.175, 1)",
+          }}
+        >
+          {sections.map(({ id, Component }) => (
+            <div key={id} id={id} className="h-screen overflow-hidden">
+              <Component />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </ProjectContext.Provider>
   );
 }
 

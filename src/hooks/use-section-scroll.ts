@@ -1,17 +1,30 @@
 import { useEffect, useRef, useCallback } from "react";
 
-const DEBOUNCE_MS = 700;
+const SECTION_DEBOUNCE_MS = 700;
+const PROJECT_DEBOUNCE_MS = 80;
 const TOUCH_THRESHOLD = 30;
 
 type Options<T extends string> = {
   sections: T[];
   currentSection: T;
   goTo: (section: T) => void;
+  projectsSection?: T;
+  activeIndex?: number;
+  setActiveIndex?: (updater: (prev: number) => number) => void;
+  projectCount?: number;
 };
 
-const useSectionScroll = <T extends string>({ sections, currentSection, goTo }: Options<T>) => {
-  const stateRef = useRef({ currentSection, sections });
-  stateRef.current = { currentSection, sections };
+const useSectionScroll = <T extends string>({
+  sections,
+  currentSection,
+  goTo,
+  projectsSection,
+  activeIndex = 0,
+  setActiveIndex,
+  projectCount = 0,
+}: Options<T>) => {
+  const stateRef = useRef({ currentSection, sections, activeIndex, projectCount });
+  stateRef.current = { currentSection, sections, activeIndex, projectCount };
 
   const lastScrollTime = useRef(0);
   const touchStartY = useRef(0);
@@ -19,19 +32,39 @@ const useSectionScroll = <T extends string>({ sections, currentSection, goTo }: 
   const handleDelta = useCallback(
     (deltaY: number) => {
       const now = Date.now();
-      if (now - lastScrollTime.current < DEBOUNCE_MS) return;
+      const { currentSection: section, sections: order, activeIndex: idx, projectCount: count } =
+        stateRef.current;
+      const isProjects = projectsSection !== undefined && section === projectsSection;
+      const debounce = isProjects ? PROJECT_DEBOUNCE_MS : SECTION_DEBOUNCE_MS;
+
+      if (now - lastScrollTime.current < debounce) return;
       lastScrollTime.current = now;
 
-      const { currentSection: section, sections: order } = stateRef.current;
-      const idx = order.indexOf(section);
+      if (!isProjects) {
+        const sectionIdx = order.indexOf(section);
+        if (deltaY > 0 && sectionIdx < order.length - 1) goTo(order[sectionIdx + 1]);
+        else if (deltaY < 0 && sectionIdx > 0) goTo(order[sectionIdx - 1]);
+        return;
+      }
 
-      if (deltaY > 0 && idx < order.length - 1) {
-        goTo(order[idx + 1]);
-      } else if (deltaY < 0 && idx > 0) {
-        goTo(order[idx - 1]);
+      // In projects section: scroll through list, navigate out at the edges
+      if (deltaY > 0) {
+        if (idx < count - 1) {
+          setActiveIndex?.((prev) => Math.min(prev + 1, count - 1));
+        } else {
+          const sectionIdx = order.indexOf(section);
+          if (sectionIdx < order.length - 1) goTo(order[sectionIdx + 1]);
+        }
+      } else {
+        if (idx > 0) {
+          setActiveIndex?.((prev) => Math.max(prev - 1, 0));
+        } else {
+          const sectionIdx = order.indexOf(section);
+          if (sectionIdx > 0) goTo(order[sectionIdx - 1]);
+        }
       }
     },
-    [goTo],
+    [goTo, projectsSection, setActiveIndex],
   );
 
   useEffect(() => {

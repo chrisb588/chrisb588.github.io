@@ -1,0 +1,95 @@
+import { useState } from "react";
+import type { CSSProperties } from "react";
+import type { Project } from "@/types/project";
+import ProjectItem from "@/components/project-item";
+
+type ProjectListProps = {
+  projects: Project[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+};
+
+const ProjectList = ({ projects, activeIndex, onSelect }: ProjectListProps) => {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const count = projects.length;
+
+  const getArcStyle = (i: number): CSSProperties => {
+    const spacing = 190;
+    const yOffset = (i - activeIndex) * spacing;
+    const normalizedY = yOffset / ((count * spacing) / 2);
+    const xShift = Math.round(80 * Math.max(0, 1 - normalizedY * normalizedY));
+    const activeExtraLeft = i === activeIndex ? 160 : 0;
+    const rotation = -(yOffset / spacing) * 8;
+    const scale = i === activeIndex ? 1 : 0.85;
+
+    return {
+      top: "50%",
+      transform: `translateY(calc(-50% + ${yOffset}px)) translateX(-${xShift + activeExtraLeft}px) rotate(${rotation}deg) scale(${scale})`,
+      transition: "transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      zIndex: i === activeIndex ? count : count - Math.abs(i - activeIndex),
+    };
+  };
+
+  const getMobileStyle = (i: number): CSSProperties => {
+    const activeExtraLeft = i === activeIndex ? 20 : 0;
+    const scale = i === activeIndex ? 0.65 : 0.55;
+    return {
+      transform: `translateX(-${activeExtraLeft}px) scale(${scale})`,
+      transformOrigin: "right center",
+      transition: "transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+      marginBottom: "-80px",
+    };
+  };
+
+  return (
+    <>
+      {/* Desktop arc list */}
+      <div className="hidden md:block w-full h-full relative overflow-hidden">
+        {projects.map((project, i) => (
+          <div
+            key={project.name}
+            role="button"
+            tabIndex={0}
+            onClick={() => onSelect(i)}
+            onKeyDown={(e) => e.key === "Enter" && onSelect(i)}
+            onMouseEnter={() => setHoveredIndex(i)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            style={getArcStyle(i)}
+            className="absolute right-8 cursor-pointer"
+          >
+            <ProjectItem
+              name={project.name}
+              dimmed={i !== activeIndex}
+              hovered={hoveredIndex === i}
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Mobile list */}
+      <div className="md:hidden flex flex-col items-end overflow-y-auto h-full py-12 pr-4">
+        {projects.map((project, i) => (
+          <div
+            key={project.name}
+            role="button"
+            tabIndex={0}
+            onClick={() => onSelect(i)}
+            onKeyDown={(e) => e.key === "Enter" && onSelect(i)}
+            onMouseEnter={() => setHoveredIndex(i)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            style={getMobileStyle(i)}
+            className="cursor-pointer"
+          >
+            <ProjectItem
+              name={project.name}
+              dimmed={i !== activeIndex}
+              hovered={hoveredIndex === i}
+            />
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};
+
+export default ProjectList;

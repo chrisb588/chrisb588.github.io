@@ -1,9 +1,17 @@
-import ProjectItem from "@/components/project-item";
+import projects from "@/data/projects";
+import ProjectList from "@/components/project-list";
+import { useProjectContext } from "@/context/project-context";
 
 function ProjectsSection() {
+  const { activeIndex, setActiveIndex } = useProjectContext();
+
   return (
-    <div id="projects">
-      <ProjectItem name="balls" />
+    <div id="projects" className="w-full h-full relative overflow-hidden">
+      <ProjectList
+        projects={projects}
+        activeIndex={activeIndex}
+        onSelect={(i) => setActiveIndex(() => i)}
+      />
     </div>
   );
 }
