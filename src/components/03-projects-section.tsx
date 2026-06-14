@@ -8,6 +8,9 @@ function ProjectsSection() {
 
   return (
     <div id="projects" className="w-full h-full relative overflow-hidden">
+      <div className="absolute top-4 -left-16 z-0 pointer-events-none leading-none select-none">
+        <span className="text-standout opacity-20">Projects</span>
+      </div>
       <div className="absolute top-8 left-1/2 -translate-x-1/2 z-10">
         <ScrollIndicator href="#timeline" label="Timeline" direction="up" />
       </div>
