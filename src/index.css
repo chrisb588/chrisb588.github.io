@@ -61,6 +61,20 @@
   @apply font-heading text-5xl font-medium;
 }
 
+@utility bg-grid {
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-fg) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-fg) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 140px 140px;
+}
+
 @utility hatch-primary {
   background: repeating-linear-gradient(
     -45deg,

@@ -52,7 +52,7 @@ function App() {
 
   return (
     <ProjectContext.Provider value={{ activeIndex, setActiveIndex }}>
-      <div className="h-screen overflow-hidden w-full bg-bg text-fg">
+      <div className="h-screen overflow-hidden w-full bg-bg bg-grid text-fg">
         <div
           style={{
             transform: `translateY(-${currentIndex * 100}vh)`,
