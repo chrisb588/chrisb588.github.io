@@ -90,7 +90,7 @@ function ContactSection() {
           </div>
         </div>
       </div>
-      <div className="absolute top-8 left-1/2 -translate-x-1/2">
+      <div style={itemStyle(400)} className="absolute top-8 left-1/2 -translate-x-1/2">
         <ScrollIndicator href="#projects" label="Projects" direction="up" />
       </div>
       <div className="absolute bottom-0 left-0 w-full">
