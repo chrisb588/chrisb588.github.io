@@ -70,7 +70,7 @@ function WelcomeSection() {
           </p>
         </div>
         <div style={itemStyle(300)} className="flex gap-4 mt-2">
-          <MainButton>Timeline</MainButton>
+          <MainButton>Journey</MainButton>
           <MainButton>Projects</MainButton>
           <MainButton>Contact</MainButton>
         </div>
@@ -78,7 +78,7 @@ function WelcomeSection() {
 
       <div className="absolute bottom-8 left-0 right-0 flex justify-center">
         <div style={itemStyle(400)}>
-          <ScrollIndicator href="#timeline" label="Timeline" />
+          <ScrollIndicator href="#journey" label="Journey" />
         </div>
       </div>
     </section>

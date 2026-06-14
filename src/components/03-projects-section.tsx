@@ -58,7 +58,7 @@ function ProjectsSection() {
         style={itemStyle(0)}
         className="absolute top-8 left-1/2 -translate-x-1/2 z-10"
       >
-        <ScrollIndicator href="#timeline" label="Timeline" direction="up" />
+        <ScrollIndicator href="#journey" label="Journey" direction="up" />
       </div>
       <ProjectList
         projects={projects}
