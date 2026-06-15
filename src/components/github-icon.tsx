@@ -1,7 +1,7 @@
 const GithubIcon = ({
   size = 0,
-  color = "#000000",
-  strokeWidth = 2,
+  color: _color = "#000000",
+  strokeWidth: _strokeWidth = 2,
   background = "transparent",
   opacity = 1,
   rotation = 0,
