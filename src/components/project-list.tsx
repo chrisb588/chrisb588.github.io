@@ -7,9 +7,10 @@ type ProjectListProps = {
   projects: Project[];
   activeIndex: number;
   onSelect: (index: number) => void;
+  disabled?: boolean;
 };
 
-const ProjectList = ({ projects, activeIndex, onSelect }: ProjectListProps) => {
+const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: ProjectListProps) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const count = projects.length;
 
@@ -18,7 +19,7 @@ const ProjectList = ({ projects, activeIndex, onSelect }: ProjectListProps) => {
     const yOffset = (i - activeIndex) * spacing;
     const normalizedY = yOffset / ((count * spacing) / 2);
     const xShift = Math.round(80 * Math.max(0, 1 - normalizedY * normalizedY));
-    const activeExtraLeft = i === activeIndex ? 160 : 0;
+    const activeExtraLeft = i === activeIndex ? 100 : 0;
     const rotation = -(yOffset / spacing) * 8;
     const scale = i === activeIndex ? 1 : 0.85;
 
@@ -48,42 +49,42 @@ const ProjectList = ({ projects, activeIndex, onSelect }: ProjectListProps) => {
         {projects.map((project, i) => (
           <div
             key={project.name}
-            role="button"
-            tabIndex={0}
-            onClick={() => onSelect(i)}
-            onKeyDown={(e) => e.key === "Enter" && onSelect(i)}
-            onMouseEnter={() => setHoveredIndex(i)}
+            role={disabled ? undefined : "button"}
+            tabIndex={disabled ? -1 : 0}
+            onClick={() => { if (!disabled) onSelect(i); }}
+            onKeyDown={(e) => { if (!disabled && e.key === "Enter") onSelect(i); }}
+            onMouseEnter={() => { if (!disabled) setHoveredIndex(i); }}
             onMouseLeave={() => setHoveredIndex(null)}
             style={getArcStyle(i)}
-            className="absolute right-8 cursor-pointer"
+            className={`absolute right-8 ${disabled ? "cursor-default" : "cursor-pointer"}`}
           >
             <ProjectItem
               name={project.name}
               dimmed={i !== activeIndex}
-              hovered={hoveredIndex === i}
+              hovered={!disabled && hoveredIndex === i}
             />
           </div>
         ))}
       </div>
 
       {/* Mobile list */}
-      <div className="md:hidden flex flex-col items-end overflow-y-auto h-full py-12 pr-4">
+      <div className={`md:hidden flex flex-col items-end h-full py-12 pr-4 ${disabled ? "overflow-hidden" : "overflow-y-auto"}`}>
         {projects.map((project, i) => (
           <div
             key={project.name}
-            role="button"
-            tabIndex={0}
-            onClick={() => onSelect(i)}
-            onKeyDown={(e) => e.key === "Enter" && onSelect(i)}
-            onMouseEnter={() => setHoveredIndex(i)}
+            role={disabled ? undefined : "button"}
+            tabIndex={disabled ? -1 : 0}
+            onClick={() => { if (!disabled) onSelect(i); }}
+            onKeyDown={(e) => { if (!disabled && e.key === "Enter") onSelect(i); }}
+            onMouseEnter={() => { if (!disabled) setHoveredIndex(i); }}
             onMouseLeave={() => setHoveredIndex(null)}
             style={getMobileStyle(i)}
-            className="cursor-pointer"
+            className={disabled ? "cursor-default" : "cursor-pointer"}
           >
             <ProjectItem
               name={project.name}
               dimmed={i !== activeIndex}
-              hovered={hoveredIndex === i}
+              hovered={!disabled && hoveredIndex === i}
             />
           </div>
         ))}

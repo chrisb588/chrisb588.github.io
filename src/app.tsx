@@ -20,6 +20,7 @@ const sectionIds = sections.map((s) => s.id);
 function App() {
   const [current, setCurrent] = useState(sectionIds[0]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   const goTo = useCallback((section: string) => setCurrent(section), []);
 
@@ -46,12 +47,13 @@ function App() {
     activeIndex,
     setActiveIndex,
     projectCount: projects.length,
+    detailsOpen,
   });
 
   const currentIndex = sectionIds.indexOf(current);
 
   return (
-    <ProjectContext.Provider value={{ activeIndex, setActiveIndex }}>
+    <ProjectContext.Provider value={{ activeIndex, setActiveIndex, detailsOpen, setDetailsOpen }}>
       <div className="h-screen overflow-hidden w-full bg-bg bg-grid text-fg">
         <div
           style={{

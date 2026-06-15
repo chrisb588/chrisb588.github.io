@@ -12,6 +12,7 @@ type Options<T extends string> = {
   activeIndex?: number;
   setActiveIndex?: (updater: (prev: number) => number) => void;
   projectCount?: number;
+  detailsOpen?: boolean;
 };
 
 const useSectionScroll = <T extends string>({
@@ -22,9 +23,10 @@ const useSectionScroll = <T extends string>({
   activeIndex = 0,
   setActiveIndex,
   projectCount = 0,
+  detailsOpen = false,
 }: Options<T>) => {
-  const stateRef = useRef({ currentSection, sections, activeIndex, projectCount });
-  stateRef.current = { currentSection, sections, activeIndex, projectCount };
+  const stateRef = useRef({ currentSection, sections, activeIndex, projectCount, detailsOpen });
+  stateRef.current = { currentSection, sections, activeIndex, projectCount, detailsOpen };
 
   const lastScrollTime = useRef(0);
   const touchStartY = useRef(0);
@@ -32,15 +34,23 @@ const useSectionScroll = <T extends string>({
   const handleDelta = useCallback(
     (deltaY: number) => {
       const now = Date.now();
-      const { currentSection: section, sections: order, activeIndex: idx, projectCount: count } =
-        stateRef.current;
-      const isProjects = projectsSection !== undefined && section === projectsSection;
-      const debounce = isProjects ? PROJECT_DEBOUNCE_MS : SECTION_DEBOUNCE_MS;
+      const {
+        currentSection: section,
+        sections: order,
+        activeIndex: idx,
+        projectCount: count,
+        detailsOpen: detailsShown,
+      } = stateRef.current;
+      // When the details card is open, the project list is frozen — scroll navigates
+      // between sections instead of stepping through the list.
+      const listMode =
+        projectsSection !== undefined && section === projectsSection && !detailsShown;
+      const debounce = listMode ? PROJECT_DEBOUNCE_MS : SECTION_DEBOUNCE_MS;
 
       if (now - lastScrollTime.current < debounce) return;
       lastScrollTime.current = now;
 
-      if (!isProjects) {
+      if (!listMode) {
         const sectionIdx = order.indexOf(section);
         if (deltaY > 0 && sectionIdx < order.length - 1) goTo(order[sectionIdx + 1]);
         else if (deltaY < 0 && sectionIdx > 0) goTo(order[sectionIdx - 1]);

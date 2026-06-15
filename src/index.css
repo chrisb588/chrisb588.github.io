@@ -94,3 +94,28 @@
     transparent 7px
   );
 }
+
+@keyframes bounce-x {
+  0%, 100% {
+    transform: translateX(-30%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@utility animate-bounce-x {
+  animation: bounce-x 1s infinite;
+}
+
+@utility hatch-primary-xl {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-primary) 0px,
+    var(--color-primary) 15px,
+    var(--color-bg) 15px,
+    var(--color-bg) 45px
+  );
+}
