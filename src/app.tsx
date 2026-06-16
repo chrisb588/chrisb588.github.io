@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, type ComponentType } from "react";
+import { useState, useCallback, useEffect, useRef, type ComponentType } from "react";
 import useSectionScroll from "@/hooks/use-section-scroll";
 import { ProjectContext } from "@/context/project-context";
 import projects from "@/data/projects";
@@ -16,13 +16,27 @@ const sections = Object.entries(globbed)
   }));
 
 const sectionIds = sections.map((s) => s.id);
+const PROJECTS_SECTION = "projects";
 
 function App() {
   const [current, setCurrent] = useState(sectionIds[0]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
 
-  const goTo = useCallback((section: string) => setCurrent(section), []);
+  // Mirrors `current` so goTo can read the prior section without a stale closure
+  const currentRef = useRef(sectionIds[0]);
+
+  const goTo = useCallback((section: string) => {
+    const prev = currentRef.current;
+    // Entering the projects section: land on the item nearest the entry edge so
+    // scrolling steps through the list instead of skipping straight past it.
+    if (section === PROJECTS_SECTION && prev !== section) {
+      const enteringFromBelow = sectionIds.indexOf(prev) > sectionIds.indexOf(section);
+      setActiveIndex(() => (enteringFromBelow ? Math.max(projects.length - 1, 0) : 0));
+    }
+    currentRef.current = section;
+    setCurrent(section);
+  }, []);
 
   // Handle anchor clicks since native scroll is disabled
   useEffect(() => {

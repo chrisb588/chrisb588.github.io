@@ -70,9 +70,9 @@ function WelcomeSection() {
           </p>
         </div>
         <div style={itemStyle(300)} className="flex gap-4 mt-2">
-          <MainButton>Journey</MainButton>
-          <MainButton>Projects</MainButton>
-          <MainButton>Contact</MainButton>
+          <MainButton href="#journey">Journey</MainButton>
+          <MainButton href="#projects">Projects</MainButton>
+          <MainButton href="#contact">Contact</MainButton>
         </div>
       </div>
 
