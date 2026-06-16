@@ -7,21 +7,23 @@ type Props = {
 };
 
 function HatchStrip({ side }: { side: "left" | "right" }) {
+  const sideBorder = side === "left" ? "border-r-2" : "border-l-2";
+
   return (
     <div
-      className={`w-2 hatch-primary border-primary ${side === "left" ? "border-r-2" : "border-l-2"}`}
+      className={`w-2 hatch-primary group-hover:hatch-accent border-primary group-hover:border-accent transition-colors duration-150 ${sideBorder}`}
     />
   );
 }
 
 function MainButton({ children, onClick, href }: Props) {
   const sharedClass =
-    "group flex items-stretch h-12 min-w-[165px] border-2 hover:border-4 border-primary active:bg-primary active:scale-95 transition-all duration-150";
+    "group flex items-stretch h-12 min-w-[165px] border-2 hover:border-4 border-primary hover:border-accent active:bg-accent active:scale-95 transition-all duration-150";
 
   const content = (
     <>
       <HatchStrip side="left" />
-      <span className="flex-1 flex items-center justify-center px-6 font-body text-xl font-extralight group-hover:font-medium text-primary group-active:text-bg transition-colors duration-150">
+      <span className="flex-1 flex items-center justify-center px-6 font-body text-xl font-extralight group-hover:font-medium text-primary group-hover:text-accent group-active:text-bg transition-colors duration-150">
         {children}
       </span>
       <HatchStrip side="right" />

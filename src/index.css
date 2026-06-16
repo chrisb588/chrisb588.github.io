@@ -85,6 +85,16 @@
   );
 }
 
+@utility hatch-accent {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-accent) 0px,
+    var(--color-accent) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
 @utility hatch-bg {
   background: repeating-linear-gradient(
     -45deg,
