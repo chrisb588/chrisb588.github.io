@@ -24,9 +24,7 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
     const scale = i === activeIndex ? 1 : 0.85;
 
     return {
-      top: "50%",
       transform: `translateY(calc(-50% + ${yOffset}px)) translateX(-${xShift + activeExtraLeft}px) rotate(${rotation}deg) scale(${scale})`,
-      transition: "transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
       zIndex: i === activeIndex ? count : count - Math.abs(i - activeIndex),
     };
   };
@@ -36,9 +34,6 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
     const scale = i === activeIndex ? 0.65 : 0.55;
     return {
       transform: `translateX(-${activeExtraLeft}px) scale(${scale})`,
-      transformOrigin: "right center",
-      transition: "transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
-      marginBottom: "-80px",
     };
   };
 
@@ -56,7 +51,7 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
             onMouseEnter={() => { if (!disabled) setHoveredIndex(i); }}
             onMouseLeave={() => setHoveredIndex(null)}
             style={getArcStyle(i)}
-            className={`absolute right-8 ${disabled ? "cursor-default" : "cursor-pointer"}`}
+            className={`absolute right-8 top-1/2 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${disabled ? "cursor-default" : "cursor-pointer"}`}
           >
             <ProjectItem
               name={project.name}
@@ -79,7 +74,7 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
             onMouseEnter={() => { if (!disabled) setHoveredIndex(i); }}
             onMouseLeave={() => setHoveredIndex(null)}
             style={getMobileStyle(i)}
-            className={disabled ? "cursor-default" : "cursor-pointer"}
+            className={`origin-right transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] -mb-20 ${disabled ? "cursor-default" : "cursor-pointer"}`}
           >
             <ProjectItem
               name={project.name}

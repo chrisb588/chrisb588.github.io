@@ -77,15 +77,13 @@ export default function ProjectItem({ name, dimmed = false, hovered = false }: P
   return (
     <div
       ref={ref}
-      className="relative inline-flex"
-      style={{ filter: "drop-shadow(0 6px 6px rgba(0,0,0,0.18))" }}
+      className="relative inline-flex drop-shadow-[0_6px_6px_rgba(0,0,0,0.18)]"
     >
       {w > 0 && (
         <svg
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none overflow-visible"
           width={w}
           height={h}
-          style={{ overflow: "visible" }}
         >
           <path
             d={buildOuterPath(w, h)}

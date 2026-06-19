@@ -74,7 +74,6 @@ const EDGE_MASK_REPEAT =
 const EDGE_MASK_POSITION = "top, bottom, left, right";
 
 const stampFrameStyle: CSSProperties = {
-  background: "var(--color-secondary)",
   maskImage: EDGE_MASK,
   WebkitMaskImage: EDGE_MASK,
   maskSize: EDGE_MASK_SIZE,
@@ -85,7 +84,6 @@ const stampFrameStyle: CSSProperties = {
   WebkitMaskPosition: EDGE_MASK_POSITION,
   maskComposite: "intersect",
   WebkitMaskComposite: "source-in",
-  filter: "drop-shadow(0 1px 2px rgba(0, 0, 0, 0.12))",
 };
 
 function TechStamp({ name }: { name: string }) {
@@ -96,18 +94,21 @@ function TechStamp({ name }: { name: string }) {
 
   return (
     <div
+      className="shrink-0"
       style={{
         transform: `rotate(${rotation}deg)`,
         marginTop: `${mt}px`,
         marginLeft: `${Math.max(0, ml)}px`,
         marginRight: `${Math.max(0, -ml)}px`,
-        flexShrink: 0,
       }}
     >
       {/* Stamp outer — secondary frame with scalloped outer edge, straight inner edge */}
       <div className="relative w-[100px] p-2">
         {/* Perforated frame layer (masked); sits behind the content */}
-        <div className="absolute inset-0" style={stampFrameStyle} />
+        <div
+          className="absolute inset-0 bg-secondary drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
+          style={stampFrameStyle}
+        />
         {/* Inner white content with a thin inset border line */}
         <div className="relative z-10 bg-bg flex flex-col items-center p-2 ring-1 ring-secondary/30">
           <div className="w-10 h-10 flex items-center justify-center">

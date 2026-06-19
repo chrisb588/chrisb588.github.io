@@ -70,9 +70,9 @@ function App() {
     <ProjectContext.Provider value={{ activeIndex, setActiveIndex, detailsOpen, setDetailsOpen }}>
       <div className="h-screen overflow-hidden w-full bg-bg bg-grid text-fg">
         <div
+          className="transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)]"
           style={{
             transform: `translateY(-${currentIndex * 100}vh)`,
-            transition: "transform 0.7s cubic-bezier(0.77, 0, 0.175, 1)",
           }}
         >
           {sections.map(({ id, Component }) => (
