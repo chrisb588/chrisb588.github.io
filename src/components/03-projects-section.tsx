@@ -95,7 +95,9 @@ function ProjectsSection() {
   // Entry: gradient pans in first (250ms), then card follows with delay
   // Exit: card pans out first, gradient follows with delay
   const cardAnimStyle: CSSProperties = {
-    transform: visible ? "translateX(0) rotate(-3deg)" : "translateX(-160px) rotate(-8deg)",
+    transform: visible
+      ? "translateX(0) rotate(-3deg)"
+      : "translateX(-160px) rotate(-8deg)",
     opacity: visible ? 1 : 0,
     transition: visible
       ? "transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1) 250ms, opacity 0.3s ease 250ms"
@@ -103,7 +105,8 @@ function ProjectsSection() {
   };
 
   const gradientAnimStyle: CSSProperties = {
-    background: "linear-gradient(to right, var(--color-bg) 70%, transparent)",
+    background:
+      "linear-gradient(to right, color-mix(in srgb, var(--color-bg) 80%, transparent) 50%, transparent)",
     transform: visible ? "translateX(0)" : "translateX(-100%)",
     opacity: visible ? 1 : 0,
     transition: visible
