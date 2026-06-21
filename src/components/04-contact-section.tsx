@@ -47,26 +47,26 @@ function ContactSection() {
   return (
     <section
       ref={sectionRef}
-      className="w-full min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden relative"
+      className="w-full min-h-dvh flex flex-col justify-center px-8 md:px-24 overflow-hidden relative"
     >
       <div className="flex flex-col gap-4 max-w-4xl">
         <div style={itemStyle(100)}>
           <h1 className="leading-none select-none">
-            <span className="block font-heading text-6xl md:text-5xl font-normal tracking-tight text-fg">
+            <span className="block font-heading text-4xl md:text-5xl font-normal tracking-tight text-fg">
               Let's
             </span>
             <span className="block text-standout leading-none">Talk</span>
           </h1>
         </div>
-        <div style={itemStyle(200)} className="-mt-12">
-          <p className="max-w-lg text-fg/70">
+        <div style={itemStyle(200)} className="-mt-4 sm:-mt-5 md:-mt-7 lg:-mt-12">
+          <p className="max-w-lg text-sm text-fg/70">
             Feel free to reach out on my email or either of my socials.
           </p>
         </div>
-        <div style={itemStyle(300)} className="flex flex-col gap-4 mt-2">
+        <div style={itemStyle(300)} className="flex flex-col items-end gap-4 mt-2 sm:items-stretch">
           <a
             href="mailto:brilloschristian0@gmail.com"
-            className="link-primary font-heading text-xl font-medium w-fit"
+            className="link-primary font-heading text-base sm:text-lg md:text-xl font-medium w-fit break-all"
           >
             brilloschristian0@gmail.com
           </a>

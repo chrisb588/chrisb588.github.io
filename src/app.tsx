@@ -68,15 +68,15 @@ function App() {
 
   return (
     <ProjectContext.Provider value={{ activeIndex, setActiveIndex, detailsOpen, setDetailsOpen }}>
-      <div className="h-screen overflow-hidden w-full bg-bg bg-grid text-fg">
+      <div className="h-dvh overflow-hidden w-full bg-bg bg-grid text-fg">
         <div
           className="transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)]"
           style={{
-            transform: `translateY(-${currentIndex * 100}vh)`,
+            transform: `translateY(-${currentIndex * 100}dvh)`,
           }}
         >
           {sections.map(({ id, Component }) => (
-            <div key={id} id={id} className="h-screen overflow-hidden">
+            <div key={id} id={id} className="h-dvh overflow-hidden">
               <Component />
             </div>
           ))}

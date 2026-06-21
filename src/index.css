@@ -54,7 +54,7 @@
 }
 
 .text-standout {
-  @apply font-accent text-[14rem] text-primary;
+  @apply font-accent text-primary text-8xl sm:text-8xl md:text-9xl lg:text-[14rem];
 }
 
 .text-heading {
@@ -106,7 +106,8 @@
 }
 
 @keyframes bounce-x {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateX(-30%);
     animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
   }
@@ -118,6 +119,22 @@
 
 @utility animate-bounce-x {
   animation: bounce-x 1s infinite;
+}
+
+@keyframes bounce-up {
+  0%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(-30%);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@utility animate-bounce-up {
+  animation: bounce-up 1s infinite;
 }
 
 @utility hatch-primary-xl {

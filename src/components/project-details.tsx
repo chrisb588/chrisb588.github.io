@@ -86,11 +86,20 @@ const stampFrameStyle: CSSProperties = {
   WebkitMaskComposite: "source-in",
 };
 
-function TechStamp({ name }: { name: string }) {
+function TechStamp({ name, small = false }: { name: string; small?: boolean }) {
   const icon = TECH_ICONS[name];
   const rotation = (seededRand(name, 0) - 0.5) * 28;
   const mt = seededRand(name, 1) * 32;
-  const ml = (seededRand(name, 2) - 0.5) * 24;
+  // No horizontal scatter when small — keeps stamp widths deterministic so rows
+  // wrap reliably at exactly three per row and stay right-justified.
+  const ml = small ? 0 : (seededRand(name, 2) - 0.5) * 24;
+  const stampWidth = small ? "w-[72px]" : "w-[100px]";
+  const iconBoxSize = small ? "w-6 h-6" : "w-10 h-10";
+  const iconSize = small ? "w-4 h-4" : "w-8 h-8";
+  const labelTextSize = small ? "text-[8px]" : "text-[11px]";
+  const labelMarginTop = small ? "mt-0.5" : "mt-1";
+  // Wrap onto a second line when small instead of hiding overflow text.
+  const labelWrap = small ? "line-clamp-2" : "break-words";
 
   return (
     <div
@@ -103,7 +112,7 @@ function TechStamp({ name }: { name: string }) {
       }}
     >
       {/* Stamp outer — secondary frame with scalloped outer edge, straight inner edge */}
-      <div className="relative w-[100px] p-2">
+      <div className={`relative p-2 ${stampWidth}`}>
         {/* Perforated frame layer (masked); sits behind the content */}
         <div
           className="absolute inset-0 bg-secondary drop-shadow-[0_1px_2px_rgba(0,0,0,0.12)]"
@@ -111,11 +120,11 @@ function TechStamp({ name }: { name: string }) {
         />
         {/* Inner white content with a thin inset border line */}
         <div className="relative z-10 bg-bg flex flex-col items-center p-2 ring-1 ring-secondary/30">
-          <div className="w-10 h-10 flex items-center justify-center">
+          <div className={`flex items-center justify-center ${iconBoxSize}`}>
             {icon ? (
               <svg
                 viewBox="0 0 24 24"
-                className="w-8 h-8"
+                className={iconSize}
                 fill={`#${icon.hex}`}
               >
                 <path d={icon.path} />
@@ -126,7 +135,7 @@ function TechStamp({ name }: { name: string }) {
               </span>
             )}
           </div>
-          <span className="text-[11px] font-body text-primary text-center leading-tight mt-1 w-full break-words px-0.5">
+          <span className={`font-body text-primary text-center leading-tight w-full px-0.5 ${labelTextSize} ${labelMarginTop} ${labelWrap}`}>
             {name}
           </span>
         </div>
@@ -135,9 +144,67 @@ function TechStamp({ name }: { name: string }) {
   );
 }
 
-type Props = { project: Project };
+type Props = { project: Project; variant?: "desktop" | "mobile" };
 
-export default function ProjectDetails({ project }: Props) {
+export default function ProjectDetails({ project, variant = "desktop" }: Props) {
+  if (variant === "mobile") {
+    return (
+      <div className="hatch-primary-xl rounded-2xl p-4 shadow-xl w-[85vw] max-w-[360px]">
+        <div className="bg-bg rounded-xl overflow-hidden flex flex-col p-5 gap-4">
+          {/* Tech stamps, top-right — fixed widths + zero scatter margin keep wrapping
+              reliable at 3-per-row; justify-end right-aligns every row, including a
+              partial trailing row. */}
+          <div className="flex flex-wrap justify-end gap-x-2 gap-y-1">
+            {project.techStack.map((tech) => (
+              <TechStamp key={tech} name={tech} small />
+            ))}
+          </div>
+
+          {/* Name */}
+          <h2 className="font-heading text-2xl font-semibold text-fg leading-snug tracking-tight">
+            {project.name}
+          </h2>
+
+          {/* Description */}
+          <p className="text-sm text-fg/70 leading-relaxed font-light">
+            {project.description}
+          </p>
+
+          {/* Subdescription */}
+          {project.subdescription && (
+            <p className="text-xs text-secondary/70 leading-relaxed italic">
+              {project.subdescription}
+            </p>
+          )}
+
+          {/* Links — right-justified, below subdescription */}
+          <div className="flex flex-col items-end gap-3">
+            <a
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-primary text-sm font-body font-light w-fit underline inline-flex items-center gap-1.5"
+            >
+              Repository
+              <ExternalLink size={13} strokeWidth={1.75} />
+            </a>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-primary text-sm font-body font-light w-fit underline inline-flex items-center gap-1.5"
+              >
+                Live
+                <ExternalLink size={13} strokeWidth={1.75} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="hatch-primary-xl rounded-2xl p-5 shadow-xl w-full max-w-[780px]">
       <div className="bg-bg rounded-xl overflow-hidden flex h-[450px]">

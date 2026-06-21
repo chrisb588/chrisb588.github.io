@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronUp } from "lucide-react";
 import projects from "@/data/projects";
 import ProjectList from "@/components/project-list";
 import ProjectDetails from "@/components/project-details";
@@ -51,6 +51,7 @@ function ProjectsSection() {
   const [visible, setVisible] = useState(false);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef = useRef<number | null>(null);
+  const touchStartYRef = useRef(0);
 
   useEffect(() => {
     return () => {
@@ -114,14 +115,50 @@ function ProjectsSection() {
       : "transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) 300ms, opacity 0.2s ease 300ms",
   };
 
+  // Overlay dim — shared by the mobile and large-viewport drop-in cards, same
+  // staggered timing as the desktop gradient but a flat color since there's no
+  // side-panel pan to blend into.
+  const overlayDimStyle: CSSProperties = {
+    opacity: visible ? 1 : 0,
+    transition: visible ? "opacity 0.2s ease" : "opacity 0.2s ease 300ms",
+  };
+
+  // Drop-in card — shared by the mobile and large-viewport overlays: drops in
+  // from above with a swivel, slides up and out on exit. Travel distance is
+  // shorter than a full card-height so the card is already on screen while
+  // most of the rotation plays out, keeping the swivel visible.
+  const dropCardAnimStyle: CSSProperties = {
+    transform: visible
+      ? "translateY(0) rotate(-3deg)"
+      : "translateY(-70%) rotate(-18deg)",
+    opacity: visible ? 1 : 0,
+    transition: visible
+      ? "transform 0.45s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.3s ease"
+      : "transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease",
+  };
+
+  // Swipe up on the mobile/large overlays closes the card. stopPropagation keeps
+  // the global useSectionScroll touch handler from also navigating sections.
+  const handleOverlayTouchStart = (e: React.TouchEvent) => {
+    e.stopPropagation();
+    touchStartYRef.current = e.touches[0].clientY;
+  };
+  const handleOverlayTouchEnd = (e: React.TouchEvent) => {
+    e.stopPropagation();
+    const delta = touchStartYRef.current - e.changedTouches[0].clientY;
+    if (delta > 30) closeDetails();
+  };
+
   return (
     <div
       ref={sectionRef}
       id="projects"
       className="w-full h-full relative overflow-hidden"
     >
-      <div className="absolute top-4 -left-16 z-0 pointer-events-none leading-none select-none">
-        <span className="text-standout opacity-20">Projects</span>
+      <div className="absolute top-9 md:top-4 -left-16 z-0 pointer-events-none leading-none select-none">
+        <span className="text-standout opacity-20 md:text-[14rem]!">
+          Projects
+        </span>
       </div>
       <div
         style={itemStyle(0)}
@@ -148,7 +185,7 @@ function ProjectsSection() {
             <ProjectDetails project={projects[activeIndex]} />
             <button
               onClick={closeDetails}
-              className="flex items-center gap-2 font-body text-sm font-semibold text-fg/50 hover:text-accent transition-colors cursor-pointer shrink-0 border-0 p-0"
+              className="flex items-center gap-2 font-body text-sm font-semibold text-primary hover:text-accent transition-colors cursor-pointer shrink-0 border-0 p-0"
             >
               <ArrowLeft size={16} className="animate-bounce-x" />
               Back
@@ -156,6 +193,77 @@ function ProjectsSection() {
           </div>
         )}
       </div>
+
+      {/* Large (md–xl gap): horizontal postcard drops in from above; swipe up
+          or tap the hint to close */}
+      {mounted && (
+        <div
+          className="hidden md:flex xl:hidden absolute inset-0 z-20 flex-col items-center justify-center"
+          onTouchStart={handleOverlayTouchStart}
+          onTouchEnd={handleOverlayTouchEnd}
+        >
+          <div
+            className="absolute inset-0 bg-bg/80 pointer-events-none"
+            style={overlayDimStyle}
+          />
+
+          <div style={dropCardAnimStyle}>
+            <ProjectDetails project={projects[activeIndex]} />
+          </div>
+
+          <div
+            className="relative mt-8 flex flex-col items-center gap-4"
+            style={{
+              opacity: visible ? 1 : 0,
+              transition: "opacity 0.3s ease 200ms",
+            }}
+          >
+            <button
+              type="button"
+              onClick={closeDetails}
+              className="flex flex-col items-center gap-1 font-body text-sm font-semibold text-primary hover:text-accent transition-colors cursor-pointer border-0 p-0 bg-transparent"
+            >
+              <ChevronUp size={20} className="animate-bounce-up" />
+              Swipe up or click me to go back
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile: full-screen details overlay — swipe up to close */}
+      {mounted && (
+        <div
+          className="md:hidden absolute inset-0 z-20"
+          onTouchStart={handleOverlayTouchStart}
+          onTouchEnd={handleOverlayTouchEnd}
+        >
+          {/* Flat dimming overlay — same enter/exit choreography as the desktop gradient */}
+          <div
+            className="absolute inset-0 bg-bg/80 pointer-events-none"
+            style={overlayDimStyle}
+          />
+
+          {/* Card is centered on the screen independent of the hint below it */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div style={dropCardAnimStyle}>
+              <ProjectDetails
+                project={projects[activeIndex]}
+                variant="mobile"
+              />
+            </div>
+          </div>
+          <div
+            className="absolute bottom-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-primary"
+            style={{
+              opacity: visible ? 1 : 0,
+              transition: "opacity 0.3s ease 200ms",
+            }}
+          >
+            <ChevronUp size={20} className="animate-bounce-up" />
+            <span className="font-body text-sm">Swipe up to go back</span>
+          </div>
+        </div>
+      )}
 
       <ProjectList
         projects={projects}

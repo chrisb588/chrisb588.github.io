@@ -10,6 +10,8 @@ type ProjectListProps = {
   disabled?: boolean;
 };
 
+const MOBILE_SPACING = 130;
+
 const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: ProjectListProps) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const count = projects.length;
@@ -30,10 +32,14 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
   };
 
   const getMobileStyle = (i: number): CSSProperties => {
-    const activeExtraLeft = i === activeIndex ? 20 : 0;
-    const scale = i === activeIndex ? 0.65 : 0.55;
+    const offset = i - activeIndex;
+    const yOffset = offset * MOBILE_SPACING;
+    const xShift = i === activeIndex ? 24 : 120;
+    const scale = i === activeIndex ? 0.43 : 0.37;
+
     return {
-      transform: `translateX(-${activeExtraLeft}px) scale(${scale})`,
+      transform: `translateY(calc(-50% + ${yOffset}px)) translateX(${xShift}px) scale(${scale})`,
+      zIndex: i === activeIndex ? count : count - Math.abs(offset),
     };
   };
 
@@ -51,7 +57,7 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
             onMouseEnter={() => { if (!disabled) setHoveredIndex(i); }}
             onMouseLeave={() => setHoveredIndex(null)}
             style={getArcStyle(i)}
-            className={`absolute right-8 top-1/2 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${disabled ? "cursor-default" : "cursor-pointer"}`}
+            className={`absolute md:right-0 lg:right-2 xl:right-8 top-1/2 transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${disabled ? "cursor-default" : "cursor-pointer"}`}
           >
             <ProjectItem
               name={project.name}
@@ -63,7 +69,7 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
       </div>
 
       {/* Mobile list */}
-      <div className={`md:hidden flex flex-col items-end h-full py-12 pr-4 ${disabled ? "overflow-hidden" : "overflow-y-auto"}`}>
+      <div className="md:hidden absolute inset-0 overflow-hidden">
         {projects.map((project, i) => (
           <div
             key={project.name}
@@ -74,7 +80,7 @@ const ProjectList = ({ projects, activeIndex, onSelect, disabled = false }: Proj
             onMouseEnter={() => { if (!disabled) setHoveredIndex(i); }}
             onMouseLeave={() => setHoveredIndex(null)}
             style={getMobileStyle(i)}
-            className={`origin-right transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] -mb-20 ${disabled ? "cursor-default" : "cursor-pointer"}`}
+            className={`absolute right-0 top-1/2 origin-right transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] ${disabled ? "cursor-default" : "cursor-pointer"}`}
           >
             <ProjectItem
               name={project.name}

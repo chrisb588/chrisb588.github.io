@@ -103,13 +103,13 @@ export default function ProjectItem({ name, dimmed = false, hovered = false }: P
           />
         </svg>
       )}
-      <div className="relative z-10 flex items-center py-[81px] mx-[60px] min-w-[520px]">
-        <div className="px-6 shrink-0">
-          <Star className={`w-6 h-6 transition-colors duration-200 ${iconColor}`} />
+      <div className="relative z-10 flex items-center py-[101px] md:py-[64px] xl:py-[81px] mx-[60px] md:mx-[48px] xl:mx-[60px] min-w-[520px] md:min-w-[420px] xl:min-w-[520px]">
+        <div className="px-6 md:px-5 xl:px-6 shrink-0">
+          <Star className={`w-6 h-6 md:w-5 md:h-5 xl:w-6 xl:h-6 transition-colors duration-200 ${iconColor}`} />
         </div>
-        <span className={`flex-1 text-center font-accent text-[4.5rem] leading-none mt-3 transition-colors duration-200 ${labelColor}`}>{name}</span>
-        <div className="px-6 shrink-0">
-          <Star className={`w-6 h-6 transition-colors duration-200 ${iconColor}`} />
+        <span className={`flex-1 text-center font-accent text-[4.5rem] md:text-[3.6rem] xl:text-[4.5rem] leading-none mt-3 md:mt-2 xl:mt-3 transition-colors duration-200 ${labelColor}`}>{name}</span>
+        <div className="px-6 md:px-5 xl:px-6 shrink-0">
+          <Star className={`w-6 h-6 md:w-5 md:h-5 xl:w-6 xl:h-6 transition-colors duration-200 ${iconColor}`} />
         </div>
       </div>
     </div>

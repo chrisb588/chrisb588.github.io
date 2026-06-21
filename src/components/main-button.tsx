@@ -18,12 +18,12 @@ function HatchStrip({ side }: { side: "left" | "right" }) {
 
 function MainButton({ children, onClick, href }: Props) {
   const sharedClass =
-    "group flex items-stretch h-12 min-w-[165px] border-2 hover:border-4 border-primary hover:border-accent active:bg-accent active:scale-95 transition-all duration-150";
+    "group flex items-stretch h-10 min-w-[115px] sm:min-w-[140px] border-2 hover:border-4 border-primary hover:border-accent active:bg-accent active:scale-95 transition-all duration-150";
 
   const content = (
     <>
       <HatchStrip side="left" />
-      <span className="flex-1 flex items-center justify-center px-6 font-body text-xl font-extralight group-hover:font-medium text-primary group-hover:text-accent group-active:text-bg transition-colors duration-150">
+      <span className="flex-1 flex items-center justify-center px-4 font-body text-base font-extralight group-hover:font-medium text-primary group-hover:text-accent group-active:text-bg transition-colors duration-150">
         {children}
       </span>
       <HatchStrip side="right" />

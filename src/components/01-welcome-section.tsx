@@ -46,7 +46,7 @@ function WelcomeSection() {
   return (
     <section
       ref={sectionRef}
-      className="w-full min-h-screen flex flex-col justify-center px-8 md:px-24 overflow-hidden relative"
+      className="w-full min-h-dvh flex flex-col justify-center px-8 md:px-24 overflow-hidden relative"
     >
       <div className="flex flex-col gap-6 max-w-4xl">
         <div style={itemStyle(0)}>
@@ -57,19 +57,19 @@ function WelcomeSection() {
         <div style={itemStyle(100)}>
           <h1 className="leading-none select-none">
             <span className="block text-standout leading-none">Brillos</span>
-            <span className="block font-heading text-6xl md:text-5xl font-normal tracking-tight text-fg -mt-12">
+            <span className="block font-heading text-4xl md:text-5xl font-normal tracking-tight text-fg -mt-4 sm:-mt-5 md:-mt-7 lg:-mt-12">
               Christian
             </span>
           </h1>
         </div>
         <div style={itemStyle(200)}>
-          <p className="max-w-lg text-fg/70">
+          <p className="max-w-lg text-sm text-fg/70">
             A passionate Computer Science student and an aspiring software
             developer. I aim to ship and maintain robust and secure software
             five years from now.
           </p>
         </div>
-        <div style={itemStyle(300)} className="flex gap-4 mt-2">
+        <div style={itemStyle(300)} className="flex flex-col items-end gap-4 mt-2 sm:flex-row sm:items-stretch">
           <MainButton href="#journey">Journey</MainButton>
           <MainButton href="#projects">Projects</MainButton>
           <MainButton href="#contact">Contact</MainButton>
