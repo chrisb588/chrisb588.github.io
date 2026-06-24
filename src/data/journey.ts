@@ -1,10 +1,4 @@
-import {
-  GraduationCap,
-  BookOpen,
-  Code2,
-  Briefcase,
-  Rocket,
-} from "lucide-react";
+import { GraduationCap, ShoppingBag, LayoutDashboard } from "lucide-react";
 import type { JourneyEntry } from "@/types/journey";
 
 // Placeholder timeline — replace org/role/dates/descriptions with real entries.
@@ -28,7 +22,7 @@ const journey: JourneyEntry[] = [
     role: "Cofounder and Frontend Developer",
     description:
       'Cofounded Baggo along with five of my batchmates and the head of StellarPH. We designed a platform that allows food businesses such as cafes, hotels, and bakeries to sell their unsold products to interested customers at a discount in the form of "Surprise Bags"',
-    Icon: BookOpen,
+    Icon: ShoppingBag,
   },
   {
     kind: "internship",
@@ -38,7 +32,7 @@ const journey: JourneyEntry[] = [
     role: "Intern",
     description:
       "Developed an internal tool that allows the ICTDO and UPOU to manage and track their systems.",
-    Icon: Code2,
+    Icon: LayoutDashboard,
   },
 ];
 
