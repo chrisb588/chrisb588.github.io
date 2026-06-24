@@ -268,6 +268,15 @@ function JourneySection() {
         </span>
       </div>
 
+      {/* Top/bottom fades over the scroll indicator bands, above everything
+          else in the section but below the indicators themselves (z-10). */}
+      <div
+        className="absolute top-0 inset-x-0 h-24 md:h-28 z-[5] pointer-events-none bg-gradient-to-b from-bg to-transparent"
+      />
+      <div
+        className="absolute bottom-0 inset-x-0 h-24 md:h-28 z-[5] pointer-events-none bg-gradient-to-t from-bg to-transparent"
+      />
+
       <div className="absolute top-8 left-1/2 -translate-x-1/2 z-10">
         <ScrollIndicator href="#welcome" label="Welcome" direction="up" />
       </div>
