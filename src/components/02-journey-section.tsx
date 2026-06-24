@@ -88,46 +88,46 @@ const BoardingPass = forwardRef<
       }
       role={isActive ? undefined : "button"}
       tabIndex={isActive ? undefined : 0}
-      className={`relative shrink-0 w-[440px] max-w-[88vw] h-[300px] md:w-[600px] md:h-[360px] lg:w-[720px] lg:max-w-[90vw] lg:h-[400px] flex border-2 border-primary bg-bg shadow-sm ${cursor}`}
+      className={`relative shrink-0 w-[340px] max-w-[88vw] h-[230px] md:w-[600px] md:h-[360px] lg:w-[720px] lg:max-w-[90vw] lg:h-[400px] flex border-2 border-primary bg-bg shadow-sm ${cursor}`}
       style={style}
     >
       {/* Stub — date */}
       <div
-        className={`relative w-32 md:w-40 lg:w-48 shrink-0 flex flex-col items-center justify-center gap-1 md:gap-1.5 text-bg ${stubColor}`}
+        className={`relative w-24 md:w-40 lg:w-48 shrink-0 flex flex-col items-center justify-center gap-0.5 md:gap-1.5 text-bg ${stubColor}`}
       >
-        <span className="font-heading text-4xl md:text-5xl lg:text-6xl leading-none">
+        <span className="font-heading text-2xl md:text-5xl lg:text-6xl leading-none">
           {(end ?? start).split(" ")[1] ?? start}
         </span>
-        <span className="font-body text-sm md:text-base uppercase tracking-widest text-bg/80">
+        <span className="font-body text-xs md:text-base uppercase tracking-widest text-bg/80">
           {(end ?? start).split(" ")[0]}
         </span>
-        <span className="mt-3 md:mt-5 font-body text-xs md:text-sm uppercase tracking-[0.3em] text-bg/60 [writing-mode:vertical-rl]">
+        <span className="mt-2 md:mt-5 font-body text-[10px] md:text-sm uppercase tracking-[0.3em] text-bg/60 [writing-mode:vertical-rl]">
           Boarding
         </span>
       </div>
 
       {/* Perforation notches straddling the stub seam */}
-      <span className="absolute left-32 md:left-40 lg:left-48 top-0 -translate-x-1/2 -translate-y-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full bg-bg border-2 border-primary" />
-      <span className="absolute left-32 md:left-40 lg:left-48 bottom-0 -translate-x-1/2 translate-y-1/2 w-5 h-5 md:w-6 md:h-6 rounded-full bg-bg border-2 border-primary" />
+      <span className="absolute left-24 md:left-40 lg:left-48 top-0 -translate-x-1/2 -translate-y-1/2 w-4 h-4 md:w-6 md:h-6 rounded-full bg-bg border-2 border-primary" />
+      <span className="absolute left-24 md:left-40 lg:left-48 bottom-0 -translate-x-1/2 translate-y-1/2 w-4 h-4 md:w-6 md:h-6 rounded-full bg-bg border-2 border-primary" />
 
       {/* Body */}
-      <div className="flex-1 min-w-0 p-6 md:p-8 lg:p-10 flex flex-col gap-2 md:gap-3 border-l-2 border-dashed border-primary/50">
+      <div className="flex-1 min-w-0 p-4 md:p-8 lg:p-10 flex flex-col gap-1 md:gap-3 border-l-2 border-dashed border-primary/50">
         <div className="flex items-center justify-between">
           <Icon
             strokeWidth={1.5}
-            className="size-11 md:size-14 lg:size-16 text-primary"
+            className="size-8 md:size-14 lg:size-16 text-primary"
           />
-          <span className="font-body text-xs uppercase tracking-widest text-primary/60">
+          <span className="font-body text-[10px] md:text-xs uppercase tracking-widest text-primary/60">
             {kind}
           </span>
         </div>
-        <h3 className="font-heading text-2xl md:text-3xl lg:text-4xl leading-tight text-fg truncate">
+        <h3 className="font-heading text-lg md:text-3xl lg:text-4xl leading-tight text-fg">
           {org}
         </h3>
-        <p className="font-body text-base md:text-lg text-primary">
+        <p className="font-body text-sm md:text-lg text-primary">
           {role} · {start} – {end ?? "Present"}
         </p>
-        <p className="font-body text-sm md:text-base lg:text-lg font-light leading-snug text-fg/70 line-clamp-3">
+        <p className="font-body text-xs md:text-base lg:text-lg font-light leading-snug text-fg/70 line-clamp-2 md:line-clamp-3">
           {description}
         </p>
       </div>
