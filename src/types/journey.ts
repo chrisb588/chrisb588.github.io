@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-export type JourneyKind = "education" | "work";
+export type JourneyKind = "education" | "work" | "internship" | "startup";
 
 /** A single landmark in the journey timeline. */
 export type JourneyEntry = {
