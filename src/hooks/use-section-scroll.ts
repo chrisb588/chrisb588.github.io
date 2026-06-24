@@ -2,6 +2,13 @@ import { useEffect, useRef, useCallback } from "react";
 
 const SECTION_DEBOUNCE_MS = 700;
 const PROJECT_DEBOUNCE_MS = 80;
+// Extra pause required before a scroll at either end of the project list is
+// allowed to bump into the next/previous section, so fast scrolling into the
+// last/first item doesn't immediately bleed into section navigation. Also
+// applied for this long right after landing on the projects section, so
+// scroll momentum from the previous section doesn't carry the user past the
+// entry item.
+const PROJECT_EDGE_DEBOUNCE_MS = 300;
 const TOUCH_THRESHOLD = 30;
 
 type Options<T extends string> = {
@@ -30,6 +37,8 @@ const useSectionScroll = <T extends string>({
 
   const lastScrollTime = useRef(0);
   const touchStartY = useRef(0);
+  const lastSection = useRef(currentSection);
+  const sectionEnteredAt = useRef(0);
 
   const handleDelta = useCallback(
     (deltaY: number) => {
@@ -41,11 +50,24 @@ const useSectionScroll = <T extends string>({
         projectCount: count,
         detailsOpen: detailsShown,
       } = stateRef.current;
+
+      if (lastSection.current !== section) {
+        lastSection.current = section;
+        sectionEnteredAt.current = now;
+      }
+
       // When the details card is open, the project list is frozen — scroll navigates
       // between sections instead of stepping through the list.
       const listMode =
         projectsSection !== undefined && section === projectsSection && !detailsShown;
-      const debounce = listMode ? PROJECT_DEBOUNCE_MS : SECTION_DEBOUNCE_MS;
+      const atEnd = listMode && deltaY > 0 && idx >= count - 1;
+      const atStart = listMode && deltaY < 0 && idx <= 0;
+      const justEntered = listMode && now - sectionEnteredAt.current < PROJECT_EDGE_DEBOUNCE_MS;
+      const debounce = !listMode
+        ? SECTION_DEBOUNCE_MS
+        : atEnd || atStart || justEntered
+          ? PROJECT_EDGE_DEBOUNCE_MS
+          : PROJECT_DEBOUNCE_MS;
 
       if (now - lastScrollTime.current < debounce) return;
       lastScrollTime.current = now;

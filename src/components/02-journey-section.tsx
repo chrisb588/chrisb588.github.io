@@ -50,6 +50,12 @@ const TRANSITION = "transform 0.7s cubic-bezier(0.25, 1, 0.5, 1)";
 // but also no interrupting a glide mid-flight on the next scroll step.
 const STEP_DEBOUNCE_MS = 700;
 const SWIPE_THRESHOLD = 60;
+// Extra pause before scroll input crosses the section's boundary — either
+// bubbling out to the next/previous section once the boarding-pass list is
+// at either end, or stepping the list right after the section comes into
+// view — so fast scroll momentum doesn't bleed across the boundary. Mirrors
+// PROJECT_EDGE_DEBOUNCE_MS in use-section-scroll.ts.
+const EDGE_DEBOUNCE_MS = 300;
 
 // Deterministic per-pass jitter in degrees (~ -3.5°..3.5°) so the tilt is
 // stable across renders instead of jumping on every paint.
@@ -200,6 +206,23 @@ function JourneySection() {
     return () => ro.disconnect();
   }, [recompute]);
 
+  // Tracks when the section last came into view, so the stepping handler can
+  // tell scroll momentum carried over from the previous section apart from
+  // input that actually happened once the user had arrived.
+  const enteredAtRef = useRef(0);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) enteredAtRef.current = Date.now();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   // Stepping input. Wheel and horizontal swipes step the active pass; at the
   // ends the event bubbles to the global section nav (vertical swipes always do).
   // The listener lives on the section (an ancestor of the vertical scroller), so
@@ -209,16 +232,55 @@ function JourneySection() {
     const section = sectionRef.current;
     if (!section) return;
     let last = 0;
+    // Direction currently held at the boundary, and when it was first hit —
+    // so a stray tick right as the list reaches either end doesn't
+    // immediately bleed into the next/previous section.
+    let edgeDir = 0;
+    let edgeSince = 0;
+    // Which arrival (by its enteredAtRef timestamp) the entry guard below has
+    // already let through — so the guard only delays the very first step
+    // after landing, and never re-triggers for ordinary stepping afterward.
+    let lastHandledEntry = -1;
 
     const step = (dir: number, e: Event) => {
       // Carousel not rendered (hidden via CSS) → let the event reach the
       // vertical scroller instead of hijacking it.
       if (!trackRef.current || trackRef.current.offsetParent === null) return;
+      const now = Date.now();
       const a = activeRef.current;
-      if ((dir > 0 && a >= len - 1) || (dir < 0 && a <= 0)) return; // bubble out
+      const atEdge = (dir > 0 && a >= len - 1) || (dir < 0 && a <= 0);
+
+      if (atEdge) {
+        if (edgeDir !== dir) {
+          edgeDir = dir;
+          edgeSince = now;
+        }
+        if (now - edgeSince < EDGE_DEBOUNCE_MS) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        // Edge held long enough → bubble out to the global section nav.
+        return;
+      }
+      edgeDir = 0;
+
+      // Just arrived and this step hasn't been gated yet — hold it like an
+      // edge until the entry debounce elapses, so scroll momentum carried
+      // over from the previous section can't skip straight to a pass in the
+      // middle of the list. Once past this, the guard never re-applies for
+      // this arrival, so it doesn't interfere with ordinary stepping.
+      const enteredAt = enteredAtRef.current;
+      if (lastHandledEntry !== enteredAt) {
+        if (now - enteredAt < EDGE_DEBOUNCE_MS) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        lastHandledEntry = enteredAt;
+      }
+
       e.preventDefault();
       e.stopPropagation();
-      const now = Date.now();
       if (now - last < STEP_DEBOUNCE_MS) return;
       last = now;
       setActive((prev) => Math.max(0, Math.min(len - 1, prev + dir)));
